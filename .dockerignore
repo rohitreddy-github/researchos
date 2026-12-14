@@ -15,3 +15,4 @@ backups
 backend/tests
 backend/requirements-dev.txt
 frontend/demo
+frontend/vercel.json

@@ -2,7 +2,8 @@
 
 The public demo is this website with a recorded library in the place of the server. It costs
 nothing to host, because there is only a set of files. `npm run build:demo` makes it, and
-[vercel.json](../../vercel.json) tells Vercel how to publish it.
+[vercel.json](../vercel.json) tells Vercel how to publish it. When importing the repository
+there, set **Root Directory** to `frontend`.
 
 - `library/` holds the recording: the data behind every page, the PDFs and the exports.
 - [src/demo](../src/demo) answers the website's requests from it. Filters, the graph and
