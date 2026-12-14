@@ -3,6 +3,10 @@
 ResearchOS turns a pile of research PDFs into a library you can search, question and
 compare. Every statement it makes points to the sentence in your papers it is based on.
 
+**[Open the demo](https://researchos-phi.vercel.app)**, no account needed. It shows eight
+well-known papers with prepared answers. To use your own papers,
+[run ResearchOS on your computer](#start).
+
 ![An answer in ResearchOS, with the passage behind a citation](docs/images/answer.png)
 
 | | |

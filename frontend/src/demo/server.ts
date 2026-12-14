@@ -28,6 +28,13 @@ export function createServer(
   load: () => Promise<Recording>,
   file: (name: string) => Promise<Response>,
 ) {
+  // The website names the files. Web hosts such as Vercel send names of their own.
+  const unnamed = async (name: string) => {
+    const response = await file(name);
+    const headers = new Headers(response.headers);
+    headers.delete("Content-Disposition");
+    return new Response(response.body, { status: response.status, headers });
+  };
   return async (request: Request): Promise<Response> => {
     const url = new URL(request.url);
     const path = url.pathname.replace(/^\/api\/v1/, "");
@@ -36,8 +43,8 @@ export function createServer(
 
     if (request.method === "GET") {
       const [, , id, part] = path.split("/");
-      if (part === "file") return file(`${id}.pdf`);
-      if (part === "export") return file(`${id}.${params.format}`);
+      if (part === "file") return unnamed(`${id}.pdf`);
+      if (part === "export") return unnamed(`${id}.${params.format}`);
       if (path === "/papers") return json(listPapers(data, params));
       if (path === "/notes") return json(listNotes(data, params));
       if (path === "/knowledge-graph") return json(knowledgeGraph(data, params));

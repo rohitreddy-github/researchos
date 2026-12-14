@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { ChatEvent, ChatMessage, Paper } from "@/lib/types";
 import { bringUpToDate } from "./index";
 import { answerKey, search, type Recording } from "./library";
@@ -71,7 +71,9 @@ function library(): Recording {
 }
 
 function serve() {
-  const file = vi.fn((name: string) => Promise.resolve(new Response(name)));
+  // A web host may name the file after its address.
+  const headers = { "Content-Disposition": 'inline; filename="x-Bxihd0VL.csv"' };
+  const file = (name: string) => Promise.resolve(new Response(name, { headers }));
   const data = library();
   const server = createServer(() => Promise.resolve(data), file);
   const send = (method: string, path: string, body?: unknown) =>
@@ -122,7 +124,9 @@ describe("the demo's server", () => {
   it("hands out the files of a paper or an export", async () => {
     const { send } = serve();
     expect(await (await send("GET", "/papers/a/file")).text()).toBe("a.pdf");
-    expect(await (await send("GET", "/compare/x/export?format=csv")).text()).toBe("x.csv");
+    const exported = await send("GET", "/compare/x/export?format=csv");
+    expect(await exported.text()).toBe("x.csv");
+    expect(exported.headers.get("Content-Disposition")).toBeNull();
   });
 
   it("streams a prepared answer and keeps it in the conversation", async () => {
