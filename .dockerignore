@@ -1,0 +1,17 @@
+**/.env
+**/.env.*
+**/node_modules
+**/dist
+**/coverage
+**/.coverage
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+.git
+.github
+checkpoints
+backups
+*.md
+backend/tests
+backend/requirements-dev.txt
+frontend/demo

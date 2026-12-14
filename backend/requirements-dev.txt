@@ -1,0 +1,7 @@
+# Everything the test suite needs. The heavy ML packages (torch, sentence-transformers,
+# spacy) are deliberately not required: tests use a small deterministic embedder.
+pytest==9.2.0
+pytest-cov==7.1.0
+fakeredis==2.41.0
+ruff==0.17.7
+black==26.12.0

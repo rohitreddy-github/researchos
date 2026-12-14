@@ -1,0 +1,5 @@
+{
+  "printWidth": 92,
+  "plugins": ["prettier-plugin-tailwindcss"],
+  "tailwindFunctions": ["cn"]
+}

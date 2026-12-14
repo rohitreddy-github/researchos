@@ -1,0 +1,33 @@
+# For development: the API and the worker run from ./backend, and every service can be
+# reached from this computer. Start with
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+# and run the website with "npm run dev" in ./frontend.
+
+services:
+  backend:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./backend:/app
+
+  worker:
+    volumes:
+      - ./backend:/app
+
+  setup:
+    volumes:
+      - ./backend:/app
+
+  # Other ports than the usual ones, which may be taken by other projects.
+  db:
+    ports:
+      - "127.0.0.1:${DEV_DB_PORT:-55433}:5432"
+
+  minio:
+    ports:
+      - "127.0.0.1:9001:9001"
+
+  qdrant:
+    ports:
+      - "127.0.0.1:6333:6333"

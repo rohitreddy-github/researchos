@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --canvas: 255 255 255;
+  --card: 244 244 245; /* zinc-100 */
+  --raised: 255 255 255;
+  --line: 228 228 231; /* zinc-200 */
+  --ink: 24 24 27; /* zinc-900 */
+  --muted: 95 95 104;
+  --primary: 37 99 235; /* #2563EB */
+  --primary-strong: 29 78 216;
+  --primary-text: 29 78 216;
+  --primary-soft: 219 234 254;
+  --success: 34 197 94; /* #22C55E */
+  --success-text: 21 106 54;
+  --warning: 245 158 11; /* #F59E0B */
+  --warning-text: 146 64 14;
+  --danger: 239 68 68; /* #EF4444 */
+  --danger-text: 185 28 28;
+  --marker: 254 240 138; /* highlighter pen */
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: 9 9 11; /* zinc-950 */
+  --card: 24 24 27; /* zinc-900 */
+  --raised: 32 32 36;
+  --line: 48 48 54;
+  --ink: 244 244 245;
+  --muted: 166 166 175;
+  --primary: 37 99 235;
+  --primary-strong: 59 130 246;
+  --primary-text: 147 197 253;
+  --primary-soft: 23 37 84;
+  --success-text: 134 239 172;
+  --warning-text: 252 211 77;
+  --danger-text: 252 165 165;
+  --marker: 113 91 8;
+}
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-[15px] leading-relaxed text-ink antialiased;
+    font-feature-settings: "cv11", "ss03";
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-bold tracking-tight;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+    outline-style: solid;
+  }
+
+  /* The highlighter: marks the words in a source that support a statement. */
+  mark {
+    @apply bg-marker text-inherit;
+    border-radius: 2px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding: 0.08em 0.15em;
+  }
+}
+
+@layer components {
+  .prose-paper {
+    @apply prose prose-zinc max-w-none text-[15px] text-ink dark:prose-invert;
+    @apply prose-headings:tracking-tight prose-headings:text-ink prose-a:text-primary-text;
+    @apply prose-pre:border prose-pre:bg-card prose-pre:text-ink;
+    @apply prose-code:font-mono prose-code:text-[0.88em] prose-code:font-normal;
+    @apply prose-code:before:content-none prose-code:after:content-none;
+    @apply prose-th:text-left;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

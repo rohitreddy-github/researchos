@@ -1,0 +1,38 @@
+# API
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-multipart==0.0.34
+email-validator==2.4.0
+slowapi==0.1.10
+
+# Database
+sqlalchemy==2.1.10
+alembic==1.20.1
+psycopg2-binary==2.9.13
+
+# Security
+bcrypt==5.1.0
+PyJWT[crypto]==2.15.1
+
+# Infrastructure clients. qdrant-client tracks the server version in docker-compose.yml.
+minio==7.2.20
+qdrant-client==1.18.0
+redis==8.2.0
+celery==5.7.0
+httpx==0.29.0
+prometheus-client==0.26.0
+
+# Documents
+pymupdf==1.26.7
+markdown==3.11.4
+
+# NLP / ML. torch is installed separately (CPU build) in docker/backend.Dockerfile.
+numpy==2.5.5
+scikit-learn==1.10.0
+sentence-transformers==6.3.0
+spacy==3.8.21
+
+# LLM providers (Gemini, OpenAI and Ollama are called over HTTP with httpx)
+anthropic==2.20.0
